@@ -14,3 +14,8 @@ This document tracks major milestones so progress is retraceable from issue to c
 - Visual evidence: `docs/images/`.
 - Work reports: `docs/reports/archive/`.
 - CI evidence: uploaded artifacts from `.github/workflows/ci.yml`.
+
+## Commit progression
+1. `33a6543` - Rails app foundation, 3D runtime, camera controls, scenario swarm, and tests.
+2. `388d040` - Collaboration docs, GitHub templates, and screenshot-backed documentation.
+3. `6aa3e20` - CI/reporting/archive automation plus work-log tooling.

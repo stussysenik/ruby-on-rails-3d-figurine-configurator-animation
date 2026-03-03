@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ARCHIVE_DIR="$ROOT_DIR/docs/reports/archive"
+mkdir -p "$ARCHIVE_DIR"
+
+STAMP="$(date +%Y-%m-%d-%H%M)"
+OUT="$ARCHIVE_DIR/${STAMP}-worklog.md"
+
+BRANCH="$(git symbolic-ref --short HEAD 2>/dev/null || echo 'unknown')"
+if git rev-parse --verify HEAD >/dev/null 2>&1; then
+  HEAD_SHA="$(git rev-parse HEAD 2>/dev/null || echo 'unknown')"
+else
+  HEAD_SHA="no-commit-yet"
+fi
+
+{
+  echo "# Work Log ${STAMP}"
+  echo
+  printf -- '- Branch: `%s`\n' "$BRANCH"
+  printf -- '- HEAD: `%s`\n' "$HEAD_SHA"
+  printf -- '- Generated: `%s`\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  echo
+  echo "## Git Status"
+  echo
+  echo '```text'
+  git status --short || true
+  echo '```'
+  echo
+  echo "## Recent Commits"
+  echo
+  echo '```text'
+  if git rev-parse --verify HEAD >/dev/null 2>&1; then
+    git log --oneline --decorate -n 10
+  else
+    echo "no commits yet"
+  fi
+  echo '```'
+  echo
+  echo "## Verification Checklist"
+  echo
+  echo "- [ ] \`bin/rails test\`"
+  echo "- [ ] \`bin/rails test:system\`"
+  echo "- [ ] Update screenshots in \`docs/images/\` if UI changed"
+} > "$OUT"
+
+echo "Work log written: $OUT"

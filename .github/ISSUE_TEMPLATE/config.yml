@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: GitHub SWE Collaboration Guide
+    url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests
+    about: Read collaboration practices and pair with CONTRIBUTING.md in this repo.

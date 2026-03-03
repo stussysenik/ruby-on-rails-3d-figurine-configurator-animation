@@ -1,0 +1,132 @@
+<% content_for :title, "3D Ruby on Rails Configurator" %>
+
+<main class="app-shell" data-configurator-root>
+  <aside class="controls">
+    <h1>3D Ruby on Rails Configurator</h1>
+    <p class="subtitle">
+      Map any time-series parameters into cube-space transforms and animate across sequence spots.
+    </p>
+
+    <section class="panel">
+      <h2>Scenario Swarm</h2>
+      <label>
+        Preset
+        <select id="scenarioPreset">
+          <option value="limb_follow_improv">Limb Follow Improv (single-body dance)</option>
+          <option value="limb_follow_mirror">Limb Follow Mirror (single-body echo)</option>
+          <option value="swarm_locked_functor_14">14-Agent Locked Functor Swarm</option>
+          <option value="swarm_locked_natural_14">14-Agent Natural Transformation Lock</option>
+          <option value="terminal_t_shape_14">Terminal T-Shape Convergence</option>
+        </select>
+      </label>
+      <div class="row gap-top">
+        <button id="applyScenarioBtn" type="button">Apply Scenario</button>
+        <button id="randomizeScenarioBtn" class="secondary" type="button">Randomize</button>
+      </div>
+      <p class="proof-line">
+        Curry-Howard proof status:
+        <strong id="proofStatus">pending</strong>
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>Time-Series Spots (JSON)</h2>
+      <textarea id="sequenceInput" spellcheck="false"></textarea>
+      <div class="row gap-top">
+        <button id="loadSequenceBtn" type="button">Load Sequence</button>
+        <span id="sequenceStatus" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Parameter Mapping</h2>
+      <div class="mapping-grid">
+        <label>X <select id="mapX"></select></label>
+        <label>Y <select id="mapY"></select></label>
+        <label>Z <select id="mapZ"></select></label>
+        <label>Rot X <select id="mapRx"></select></label>
+        <label>Rot Y <select id="mapRy"></select></label>
+        <label>Rot Z <select id="mapRz"></select></label>
+        <label>Scale <select id="mapScale"></select></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Animation Controls</h2>
+      <div class="row">
+        <button id="playPauseBtn" type="button">Pause</button>
+        <button id="resetBtn" class="secondary" type="button">Reset</button>
+        <label class="inline-control">
+          Loop
+          <input id="loopToggle" type="checkbox" checked>
+        </label>
+      </div>
+      <label>
+        Timeline
+        <input id="timeline" type="range" min="0" max="1000" value="0">
+      </label>
+      <div class="time-readout"><span id="timeLabel">t=0.00</span></div>
+      <label>
+        Speed <span id="speedValue">1.00x</span>
+        <input id="speedRange" type="range" min="0.1" max="3" step="0.05" value="1">
+      </label>
+      <label>
+        Interpolation
+        <select id="interpolationSelect">
+          <option value="linear">Linear</option>
+          <option value="smoothstep">Smoothstep</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="panel">
+      <h2>Transform Range</h2>
+      <label>
+        Position span (cube units) <span id="positionSpanValue">1.40</span>
+        <input id="positionSpan" type="range" min="0.4" max="2.8" step="0.05" value="1.4">
+      </label>
+      <label>
+        Rotation span (degrees) <span id="rotationSpanValue">180</span>
+        <input id="rotationSpan" type="range" min="45" max="540" step="5" value="180">
+      </label>
+      <label>
+        Scale min
+        <input id="scaleMin" type="number" min="0.1" step="0.05" value="0.45">
+      </label>
+      <label>
+        Scale max
+        <input id="scaleMax" type="number" min="0.2" step="0.05" value="1.8">
+      </label>
+    </section>
+
+    <section class="panel">
+      <h2>View</h2>
+      <div class="mapping-grid">
+        <label class="inline-control">Trail <input id="showTrail" type="checkbox" checked></label>
+        <label class="inline-control">Markers <input id="showMarkers" type="checkbox" checked></label>
+        <label class="inline-control">Axes <input id="showAxes" type="checkbox" checked></label>
+        <label class="inline-control">Bounds <input id="showBounds" type="checkbox" checked></label>
+      </div>
+      <p class="view-hint">Drag the stage to tilt around the cube. Scroll to zoom.</p>
+      <label>
+        Camera yaw <span id="cameraYawValue">-28deg</span>
+        <input id="cameraYaw" type="range" min="-180" max="180" step="1" value="-28">
+      </label>
+      <label>
+        Camera pitch <span id="cameraPitchValue">18deg</span>
+        <input id="cameraPitch" type="range" min="-82" max="82" step="1" value="18">
+      </label>
+      <label>
+        Camera distance <span id="cameraDistanceValue">7.20</span>
+        <input id="cameraDistance" type="range" min="4.2" max="13.5" step="0.1" value="7.2">
+      </label>
+      <div class="row gap-top">
+        <button id="resetViewBtn" class="secondary" type="button">Reset View</button>
+      </div>
+    </section>
+  </aside>
+
+  <section class="stage-wrap">
+    <canvas id="scene" aria-label="3D animation canvas"></canvas>
+  </section>
+</main>

@@ -1,0 +1,325 @@
+:root {
+  --paper: #f7f0e8;
+  --paper-strong: #fffaf4;
+  --ink: #22191b;
+  --ink-soft: #57484d;
+  --ruby: #bb253d;
+  --ruby-deep: #7f1525;
+  --ruby-glow: #e35d72;
+  --line: #cfb8bb;
+  --panel: rgba(255, 248, 241, 0.88);
+  --shadow: 0 26px 52px rgba(74, 27, 38, 0.18);
+  font-family: "Sora", "Avenir Next", "Trebuchet MS", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 7% 12%, rgba(255, 207, 210, 0.5), transparent 42%),
+    radial-gradient(circle at 92% 82%, rgba(188, 206, 255, 0.48), transparent 42%),
+    linear-gradient(145deg, #f5eee6 0%, #efe2d6 52%, #e5d4ca 100%);
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+  gap: 16px;
+  padding: 18px;
+}
+
+.controls {
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.64);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+  padding: 16px;
+  overflow-y: auto;
+  max-height: calc(100vh - 36px);
+  animation: shellEnter 480ms ease-out both;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.42rem;
+  letter-spacing: 0.01em;
+}
+
+.subtitle {
+  margin: 8px 0 14px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+  background: linear-gradient(162deg, var(--paper-strong), rgba(252, 241, 232, 0.86));
+  margin-top: 10px;
+  animation: panelEnter 520ms ease-out both;
+}
+
+.panel:nth-of-type(1) {
+  animation-delay: 60ms;
+}
+
+.panel:nth-of-type(2) {
+  animation-delay: 110ms;
+}
+
+.panel:nth-of-type(3) {
+  animation-delay: 160ms;
+}
+
+.panel:nth-of-type(4) {
+  animation-delay: 210ms;
+}
+
+.panel:nth-of-type(5) {
+  animation-delay: 260ms;
+}
+
+.panel:nth-of-type(6) {
+  animation-delay: 310ms;
+}
+
+h2 {
+  margin: 0 0 9px;
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #654247;
+}
+
+label {
+  display: block;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  color: #4f3e43;
+  margin-top: 8px;
+}
+
+textarea,
+input,
+select,
+button {
+  font: inherit;
+}
+
+textarea,
+input[type="number"],
+input[type="range"],
+select {
+  width: 100%;
+  margin-top: 5px;
+}
+
+textarea,
+input[type="number"],
+select {
+  border: 1px solid #c9b1b4;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 8px 9px;
+}
+
+textarea {
+  min-height: 166px;
+  resize: vertical;
+  font-family: "IBM Plex Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+input[type="range"] {
+  accent-color: var(--ruby);
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: #fff;
+  background: linear-gradient(132deg, var(--ruby-glow), var(--ruby-deep));
+  box-shadow: 0 10px 18px rgba(156, 34, 57, 0.25);
+  cursor: pointer;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+
+button:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button.secondary {
+  background: linear-gradient(132deg, #505767, #363d4d);
+  box-shadow: 0 10px 18px rgba(48, 54, 69, 0.24);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gap-top {
+  margin-top: 8px;
+}
+
+.mapping-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.inline-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0;
+}
+
+.inline-control input {
+  width: auto;
+  margin: 0;
+}
+
+#sequenceStatus {
+  font-size: 0.76rem;
+  color: #2f6255;
+}
+
+#sequenceStatus.error {
+  color: #97263c;
+}
+
+.time-readout {
+  margin-top: 6px;
+  font-size: 0.79rem;
+  color: #614348;
+}
+
+.proof-line {
+  margin: 10px 0 0;
+  font-size: 0.75rem;
+  color: #5e3f44;
+}
+
+#proofStatus.proof-pass {
+  color: #23664f;
+}
+
+#proofStatus.proof-fail {
+  color: #9b2241;
+}
+
+.view-hint {
+  margin: 10px 0 2px;
+  font-size: 0.75rem;
+  color: #6e4d52;
+}
+
+.stage-wrap {
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 30px 58px rgba(40, 31, 52, 0.3);
+  overflow: hidden;
+  cursor: grab;
+  background:
+    radial-gradient(circle at 35% 4%, rgba(242, 148, 164, 0.2), transparent 45%),
+    radial-gradient(circle at 90% 96%, rgba(119, 176, 255, 0.18), transparent 40%),
+    linear-gradient(140deg, #17101a, #121820 70%);
+  animation: shellEnter 520ms ease-out both;
+}
+
+.stage-wrap.is-dragging {
+  cursor: grabbing;
+}
+
+#scene {
+  width: 100%;
+  height: 100%;
+  min-height: 560px;
+  display: block;
+}
+
+@media (max-width: 1080px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    max-height: none;
+  }
+
+  #scene {
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .controls {
+    border-radius: 18px;
+    padding: 12px;
+  }
+
+  .stage-wrap {
+    border-radius: 20px;
+  }
+
+  h1 {
+    font-size: 1.24rem;
+  }
+
+  .mapping-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes shellEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

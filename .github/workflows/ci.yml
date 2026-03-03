@@ -94,7 +94,7 @@ jobs:
           bin/rails db:test:prepare test 2>&1 | tee tmp/ci/test.log
 
       - name: Upload test logs
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: unit-test-logs
@@ -130,7 +130,7 @@ jobs:
           bin/rails db:test:prepare test:system 2>&1 | tee tmp/ci/system-test.log
 
       - name: Upload system test logs
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: system-test-logs
@@ -138,7 +138,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Keep screenshots from failed system tests
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: screenshots
@@ -157,7 +157,7 @@ jobs:
         run: bin/worklog
 
       - name: Upload work log archive
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: worklog
           path: ${{ github.workspace }}/docs/reports/archive/*-worklog.md
